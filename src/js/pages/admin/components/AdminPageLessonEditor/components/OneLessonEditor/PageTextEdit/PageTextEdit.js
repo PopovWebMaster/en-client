@@ -40,7 +40,7 @@ const PageTextEditComponent = ( props ) => {
                 title =         'Текст на странице. (Enter - новый параграф. <b> - жирный) <a>-ссылка'
                 value =         { pageValue }
                 setValue =      { setPageValue }
-                max =           { 2000 }
+                max =           { 5000 }
                 asTextArea =    { true }
                 blure =         { blurHandler }
                 // chackStatuse =  { null }// true false null

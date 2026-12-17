@@ -100,7 +100,8 @@ const AudioListComponent = ( props ) => {
 
                 if( resp.ok ){
                     // set_word_list_to_store( resp.wordList, [ 'audio' ] );
-                    set_word_list_to_store( resp.wordList, [ 'audio' ] );
+                    // set_word_list_to_store( resp.wordList, [ 'audio' ] );
+                    setWordIntoWordList( resp.oneWord );
 
                 };
             },
@@ -136,6 +137,21 @@ const AudioListComponent = ( props ) => {
         return span;
 
     };
+
+        const setWordIntoWordList = ( word ) => {
+    
+            let arr = [];
+            for( let i = 0; i < wordList.length; i++ ){
+                if( wordList[ i ].id === word.id ){
+                    arr.push( word );
+                }else{
+                    arr.push( wordList[ i ] );
+                };
+            };
+    
+            set_word_list_to_store( arr );
+    
+        }
 
 
     return (

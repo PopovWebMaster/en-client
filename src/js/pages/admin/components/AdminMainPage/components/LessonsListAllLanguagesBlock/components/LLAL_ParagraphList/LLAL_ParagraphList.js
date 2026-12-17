@@ -45,7 +45,7 @@ const LLAL_ParagraphListComponent = ( props ) => {
                 title =         'Текст на странице (Shift+Enter для нового параграфа)'
                 value =         { value }
                 setValue =      { setValue }
-                max =           { 255 }
+                max =           { 5000 }
                 blure =         { blurHandler }
                 asTextArea = { true }
             />

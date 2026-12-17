@@ -9,6 +9,8 @@ import './AudioButtonAdd.scss';
 import { selectorData as lessonsSlice } from './../../../../../../../redux/admin/lessonsSlice.js';
 
 import { selectorData as languageSlice } from './../../../../../../../redux/languageSlice.js';
+import { selectorData as wordsSlice } from './../../../../../../../redux/admin/wordsSlice.js';
+
 
 
 import { send_request_to_server } from './../../../../../../../helpers/send_request_to_server.js';
@@ -24,6 +26,8 @@ const AudioButtonAddComponent = ( props ) => {
 
         languageKeyName,
         currentLessonId,
+
+        wordList,
 
     } = props;
 
@@ -56,27 +60,18 @@ const AudioButtonAddComponent = ( props ) => {
             });
         };
 
-
-
         /*
             весь этот долбаный бред что здесь ниже написан было лень переписыватать.
             Работает и хер с ним.
             Если хочешь, переделай.
-
         */
 
         let base64List = [];
         for( let i = 0; i < files.length; i++ ){
             
             audioToBase64( files[i] ).then( ( result ) => {
-
                 const [ prefix, base64 ] = result.split(',');
-
-                // console.dir( result );
-
                 if( base64[0] !== '/' ){
-                    
-
                     if( result.indexOf( 'data:audio/mpeg;base64,' ) !== -1 ){
 
                         let name = files[ i ].name;
@@ -84,13 +79,6 @@ const AudioButtonAddComponent = ( props ) => {
                             name: name,
                             base64: result,
                         } );
-
-                        // console.dir( prefix );
-
-
-
-
-                        // data:audio/mpeg;base64,//
 
                         if( i + 1 === files.length  ){
 
@@ -108,17 +96,14 @@ const AudioButtonAddComponent = ( props ) => {
                                     console.dir( resp );
 
                                     if( resp.ok ){
-                                        // set_word_list_to_store( resp.wordList, [ 'audio' ] );
-                                        set_word_list_to_store( resp.wordList );
+
+                                        // set_word_list_to_store( resp.wordList );
+                                        setWordIntoWordList( resp.oneWord );
 
                                     };
                                 },
                             });
-
-                        }
-
-
-
+                        };
                     }else{
                         alert( 'Этот аудио файл нельзя добавить, что-то с ним не так' );
                     };
@@ -130,9 +115,7 @@ const AudioButtonAddComponent = ( props ) => {
                         base64: result,
 
                     } );
-
                     if( i + 1 === files.length  ){
-
                         send_request_to_server({
                             route: 'admin/add-audio-files-to-word',
                             data: {
@@ -145,26 +128,31 @@ const AudioButtonAddComponent = ( props ) => {
                             successCallback: ( resp ) => {
                                 console.dir( 'resp' );
                                 console.dir( resp );
-
                                 if( resp.ok ){
-                                    // set_word_list_to_store( resp.wordList, [ 'audio' ] );
-                                    set_word_list_to_store( resp.wordList );
-
+                                    // set_word_list_to_store( resp.wordList );
+                                    setWordIntoWordList( resp.oneWord );
                                 };
                             },
                         });
-
                     }
                 };
-
-
-
-
-                
             })
-
         }
+    }
 
+
+    const setWordIntoWordList = ( word ) => {
+
+        let arr = [];
+        for( let i = 0; i < wordList.length; i++ ){
+            if( wordList[ i ].id === word.id ){
+                arr.push( word );
+            }else{
+                arr.push( wordList[ i ] );
+            };
+        };
+
+        set_word_list_to_store( arr );
 
     }
 
@@ -195,6 +183,11 @@ export function AudioButtonAdd( props ){
     // const words = useSelector( wordsSlice );
     const language = useSelector( languageSlice );
     const lessons = useSelector( lessonsSlice );
+    const words = useSelector( wordsSlice );
+
+
+
+    
 
 
     // const dispatch = useDispatch();
@@ -205,6 +198,11 @@ export function AudioButtonAdd( props ){
             // wordListById = { words.wordListById }
             languageKeyName = { language.languageKeyName }
             currentLessonId = { lessons.currentLessonId }
+
+            wordList = { words.wordList }
+
+
+            
 
 
             // aaaa = { ( callback ) => { dispatch( aaa( callback ) ) } }

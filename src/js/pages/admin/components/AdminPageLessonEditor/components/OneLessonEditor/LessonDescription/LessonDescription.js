@@ -38,7 +38,7 @@ const LessonDescriptionComponent = ( props ) => {
                 title =         'Краткое описание. Видно в меню со списком уроков, кратко о чём этот урок.'
                 value =         { lessonValue }
                 setValue =      { setLessonValue }
-                max =           { 500 }
+                max =           { 5000 }
                 asTextArea =    { true }
                 blure =         { blurHandler }
             />
